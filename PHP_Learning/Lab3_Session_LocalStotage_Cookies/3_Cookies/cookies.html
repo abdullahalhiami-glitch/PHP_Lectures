@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · HTTP Cookies — Redesigned by Abdullah Al-Hiami Design</title>
+  <link rel="icon" type="image/png" href="../White-01.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">الوحدة 03 · HTTP Cookies</span>
+          <span class="brand-sub">Redesigned by Abdullah Al-Hiami Design</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../2_Session_Storage/sessionstorage.html">01 · Session Storage</a></li>
+        <li><a href="../1_Local_Storage/localstorage.html">02 · Local Storage</a></li>
+        <li><a href="cookies.html" class="active">03 · Cookies</a></li>
+        <li><a href="../4_Jquery_Basics/jquery_basics.html">04 · jQuery</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <a href="../index.html" class="btn btn-sm btn-secondary">← البوابة</a>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-page-wrap">
+    <div class="container">
+      <article class="module-shell" data-accent="m3">
+        <div class="module-top">
+          <div>
+            <div class="module-kicker">الوحدة 03 · HTTP State &amp; Security</div>
+            <h1 class="module-heading">معمارية ملفات تعريف الارتباط (HTTP Cookies)</h1>
+            <p class="module-subtitle">
+              المعيار التاريخي منذ عام 1994 لنقل الحالة بين المتصفح والخادم تلقائياً عبر ترويسات HTTP، مع تحكم دقيق بالعمر الزمني ورايات الحماية الأمنية المتقدمة.
+            </p>
+          </div>
+          <div class="module-top-actions">
+            <button class="btn btn-sm btn-outline-accent complete-btn" data-module="m3" type="button">✓ تحديد الوحدة كمكتملة</button>
+          </div>
+        </div>
+
+        <div class="module-body">
+          <!-- Specs -->
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">السعة التخزينية</div>
+              <div class="spec-val">~4 KB / Cookie</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">العمر الزمني</div>
+              <div class="spec-val">Max-Age / Expires</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">نطاق التحكم</div>
+              <div class="spec-val">Domain &amp; Path</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">الإرسال للخادم</div>
+              <div class="spec-val">تلقائياً مع كل طلب!</div>
+            </div>
+          </div>
+
+          <!-- Theory & Code -->
+          <div class="content-grid">
+            <div class="theory-box">
+              <h4>ترويسات HTTP ورايات الأمان العظمى</h4>
+              <ul class="theory-list">
+                <li><strong>التبادل الشبكي:</strong> يُرسل الخادم ترويسة <code>Set-Cookie</code> في الاستجابة، فيقوم المتصفح بإعادة إرسالها تلقائياً عبر ترويسة <code>Cookie</code> في كل طلب لاحق.</li>
+                <li><strong>العمر الزمني والحذف:</strong> نحدد الصلاحية عبر <code>max-age=30</code> (بالثواني) أو <code>expires</code>. ولحذف كوكي فوراً نعيّن <code>max-age=0</code> على نفس الـ <code>path</code>.</li>
+                <li><strong>راية <code>HttpOnly</code>:</strong> تمنع JavaScript تماماً من قراءة الكوكي عبر <code>document.cookie</code>، مما يحمي جلسات الدخول من سرقة XSS.</li>
+                <li><strong>رايتا <code>Secure</code> و <code>SameSite</code>:</strong> تجبر <code>Secure</code> الإرسال عبر HTTPS فقط، بينما تحمي <code>SameSite=Strict/Lax</code> من هجمات CSRF.</li>
+              </ul>
+
+              <div class="arch-diagram">
+                <div class="arch-node">Server<small>Set-Cookie Header</small></div>
+                <div class="arch-arrow">⇄</div>
+                <div class="arch-node">Browser Jar<small>4KB · Max-Age</small></div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">HTTP Request<small>Cookie: k=v</small></div>
+              </div>
+
+              <div class="callout warn">
+                <strong>تحذير الخصوصية:</strong> لا تقبل الكوكيز عشوائياً في المواقع غير الموثوقة؛ فالكوكي قد يُستخدم في التتبع أو سرقة الجلسة إذا لم يُحمَ جيداً.
+              </div>
+            </div>
+
+            <div>
+              <div class="code-window">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">3_Cookies/index.js</span>
+                  <button class="copy-btn" type="button" data-copy="code-m3">Copy</button>
+                </div>
+                <pre id="code-m3"><span class="tok-cm">// إنشاء كوكي بعمر زمني (بالثواني)</span>
+<span class="tok-kw">function</span> <span class="tok-fn">setCookie</span>(name, value, maxAgeSeconds) {
+  document.cookie =
+    <span class="tok-str">`${encodeURIComponent(name)}=${encodeURIComponent(value)}`</span> +
+    <span class="tok-str">`; max-age=${maxAgeSeconds}; path=/`</span>;
+}
+
+<span class="tok-cm">// قراءة قيمة كوكي محدد بالاسم</span>
+<span class="tok-kw">function</span> <span class="tok-fn">getCookie</span>(name) {
+  <span class="tok-kw">const</span> cookies = document.cookie.<span class="tok-fn">split</span>(<span class="tok-str">"; "</span>);
+  <span class="tok-kw">for</span> (<span class="tok-kw">let</span> item <span class="tok-kw">of</span> cookies) {
+    <span class="tok-kw">const</span> [key, val] = item.<span class="tok-fn">split</span>(<span class="tok-str">"="</span>);
+    <span class="tok-kw">if</span> (<span class="tok-fn">decodeURIComponent</span>(key) === name) <span class="tok-kw">return</span> <span class="tok-fn">decodeURIComponent</span>(val);
+  }
+  <span class="tok-kw">return</span> <span class="tok-kw">null</span>;
+}
+
+<span class="tok-cm">// حذف الكوكي فوراً عبر max-age=0</span>
+<span class="tok-kw">function</span> <span class="tok-fn">deleteCookies</span>() {
+  <span class="tok-fn">setCookie</span>(<span class="tok-str">"user_name"</span>, <span class="tok-str">""</span>, <span class="tok-num">0</span>);
+  <span class="tok-fn">setCookie</span>(<span class="tok-str">"site_theme"</span>, <span class="tok-str">""</span>, <span class="tok-num">0</span>);
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab (Powered by 3_Cookies/index.js) -->
+          <div class="playground" style="margin-bottom:28px;">
+            <div class="playground-header">
+              <div class="playground-title">
+                <span class="live-dot"></span>
+                <span>التطبيق العملي المباشر: تفضيلات المستخدم بعمر زمني (30 ثانية) ومحاكاة المخاطر</span>
+              </div>
+              <span class="pill-tag pill-m3">Max-Age: 30s</span>
+            </div>
+
+            <div class="playground-grid">
+              <div class="lab-panel">
+                <label class="lab-label" for="username">اسم المستخدم</label>
+                <input type="text" id="username" class="lab-input" placeholder="أدخل اسم المستخدم..." />
+
+                <label class="lab-label" for="themeSelect">مظهر الصفحة المحفوظ في الكوكي</label>
+                <select id="themeSelect" class="lab-select">
+                  <option value="dark">الوضع الليلي (Dark)</option>
+                  <option value="light">الوضع النهاري (Light)</option>
+                </select>
+
+                <div class="lab-btn-row">
+                  <button type="button" class="btn btn-sm btn-accent" onclick="savePreferences()">حفظ الكوكيز (30 ثانية)</button>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="showCookies()">تحديث العرض</button>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="cookieRiskDemo()">محاكاة خطر الكوكي</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteCookies()">حذف الكوكيز فوراً</button>
+                </div>
+              </div>
+
+              <div class="lab-panel">
+                <div class="lab-label">محتوى <code>document.cookie</code> الحالي:</div>
+                <pre id="cookieOutput" class="inspector-box">لا توجد كوكيز محفوظة</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self-Check Mini Quiz -->
+          <div class="quiz-card mini-quiz" style="padding:24px;" data-correct="2" data-explanation="راية HttpOnly تمنع الوصول إلى الكوكي عبر JavaScript (document.cookie) وتسمح بإرساله عبر HTTP فقط، مما يحمي الجلسات من XSS.">
+            <h4 style="margin:0 0 12px;font-size:16.5px;">🎯 سؤال سريع للتحقق من الفهم:</h4>
+            <p style="margin:0 0 14px;font-weight:700;">ما هي الراية الأمنية التي تمنع JavaScript من قراءة الكوكي عبر <code>document.cookie</code>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" dir="ltr">Max-Age=30</button>
+              <button type="button" class="quiz-opt" dir="ltr">Path=/</button>
+              <button type="button" class="quiz-opt" dir="ltr">HttpOnly</button>
+              <button type="button" class="quiz-opt" dir="ltr">Expires</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <!-- Ordered Module Navigation -->
+          <div class="lab-nav-bar">
+            <a href="../1_Local_Storage/localstorage.html" class="btn btn-sm btn-secondary">← السابق: 02 · Local Storage</a>
+            <a href="../4_Jquery_Basics/jquery_basics.html" class="btn btn-sm btn-primary">الوحدة التالية: 04 · Introduction to jQuery →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Logo" class="logo-light" />
+        </div>
+        <div>
+          <strong style="display:block;">الوحدة 03 · HTTP Cookies</strong>
+          <span style="font-size:13px;color:var(--text-muted);">معمل تقنيات الويب 3 · 3_Cookies/cookies.html</span>
+        </div>
+      </div>
+      <div class="footer-credit"><span>Redesigned by Abdullah Al-Hiami Design</span></div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

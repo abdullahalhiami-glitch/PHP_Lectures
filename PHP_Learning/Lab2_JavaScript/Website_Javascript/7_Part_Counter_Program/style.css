@@ -1,0 +1,24 @@
+#counterLabel{
+    display: block;
+    text-align: center;
+    font-size: 10em;
+    font-family: Helvetica;
+}
+
+#btnContainer{
+    text-align: center;
+}
+
+.buttons{
+    padding: 10px 20px;
+    font-size: 1.5em;
+    color:#191a02;
+    background-color: oklch(69.724% 0.21173 337.155);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: backgrourd-color 0.25s;
+}
+
+.buttons:hover{
+    background-color: hwb(302 7% 13%);
+}

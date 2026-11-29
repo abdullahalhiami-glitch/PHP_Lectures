@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دورة تقنيات الويب 3: Session Storage, Local Storage, Cookies &amp; jQuery — Redesigned by Abdullah Al-Hiami Design</title>
+  <link rel="icon" type="image/png" href="White-01.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+    }
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .portal-card[data-accent="m1"] { --accent: var(--m1-color); --accent-soft: var(--m1-soft); --accent-border: var(--m1-border); }
+    .portal-card[data-accent="m2"] { --accent: var(--m2-color); --accent-soft: var(--m2-soft); --accent-border: var(--m2-border); }
+    .portal-card[data-accent="m3"] { --accent: var(--m3-color); --accent-soft: var(--m3-soft); --accent-border: var(--m3-border); }
+    .portal-card[data-accent="m4"] { --accent: var(--m4-color); --accent-soft: var(--m4-soft); --accent-border: var(--m4-border); }
+
+    .portal-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .portal-card-title {
+      margin: 10px 0 8px;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .portal-card-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14.8px;
+    }
+    .portal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .portal-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .portal-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .file-path-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+    @media (max-width: 860px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       Sticky Top Navigation
+       ==================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-logo-wrap">
+          <img src="White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">معمل تقنيات الويب 3</span>
+          <span class="brand-sub">Redesigned by Abdullah Al-Hiami Design</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="2_Session_Storage/sessionstorage.html">01 · Session Storage</a></li>
+        <li><a href="1_Local_Storage/localstorage.html">02 · Local Storage</a></li>
+        <li><a href="3_Cookies/cookies.html">03 · Cookies</a></li>
+        <li><a href="4_Jquery_Basics/jquery_basics.html">04 · jQuery</a></li>
+        <li><a href="#comparison">المقارنة</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <div class="progress-pill" title="تقدمك في الدورة">
+          <span>●</span>
+          <span id="progressText">0 / 4</span>
+        </div>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================================================================
+         Hero Section — Course Portal Hub
+         ================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-top-row">
+            <div class="redesign-badge">
+              <img src="White-01.png" alt="Logo" class="logo-dark" />
+              <img src="Black-01.png" alt="Logo" class="logo-light" />
+              <span>Redesigned by Abdullah Al-Hiami Design</span>
+            </div>
+            <div class="uni-badge">
+              جامعة العلوم والتكنولوجيا · قسم تقنية المعلومات وحوسبة الويب
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title">
+                البوابة الاحترافية لمقرر <span class="gradient-text">تخزين بيانات الويب ومكتبة jQuery</span>
+              </h1>
+              <p class="hero-desc">
+                منهج أكاديمي وتطبيقي متكامل؛ كل وحدة في <strong>صفحتها المستقلة الخاصة بها</strong> مع الشرح النظري الكامل والأمثلة البرمجية والتطبيق العملي المباشر، مرتبة بالترتيب المعتمد:
+                <strong>Session Storage</strong> ← <strong>Local Storage</strong> ← <strong>Cookies</strong> ← <strong>Introduction to jQuery</strong>.
+              </p>
+              <div class="hero-actions">
+                <a href="2_Session_Storage/sessionstorage.html" class="btn btn-primary">ابدأ بالوحدة 01: Session Storage ←</a>
+                <a href="#modules" class="btn btn-secondary">استعراض جميع الوحدات</a>
+                <a href="#comparison" class="btn btn-secondary">جدول المقارنة</a>
+              </div>
+            </div>
+
+            <!-- Ordered Course Roadmap Linking Directly to Separate Files -->
+            <aside class="roadmap-panel">
+              <div class="roadmap-header">
+                <h3>مسار الدورة (ملفات مستقلة ومرتبطة)</h3>
+                <span style="font-size:12px;color:var(--text-muted);" id="roadmapPercent">0%</span>
+              </div>
+              <div class="roadmap-list">
+                <a href="2_Session_Storage/sessionstorage.html" class="roadmap-item m1">
+                  <div class="roadmap-num">01</div>
+                  <div class="roadmap-info">
+                    <strong>تخزين الجلسة (Session Storage)</strong>
+                    <span dir="ltr" style="display:inline-block;">2_Session_Storage/sessionstorage.html</span>
+                  </div>
+                  <div class="roadmap-status" id="status-m1"></div>
+                </a>
+                <a href="1_Local_Storage/localstorage.html" class="roadmap-item m2">
+                  <div class="roadmap-num">02</div>
+                  <div class="roadmap-info">
+                    <strong>التخزين المحلي (Local Storage)</strong>
+                    <span dir="ltr" style="display:inline-block;">1_Local_Storage/localstorage.html</span>
+                  </div>
+                  <div class="roadmap-status" id="status-m2"></div>
+                </a>
+                <a href="3_Cookies/cookies.html" class="roadmap-item m3">
+                  <div class="roadmap-num">03</div>
+                  <div class="roadmap-info">
+                    <strong>ملفات تعريف الارتباط (Cookies)</strong>
+                    <span dir="ltr" style="display:inline-block;">3_Cookies/cookies.html</span>
+                  </div>
+                  <div class="roadmap-status" id="status-m3"></div>
+                </a>
+                <a href="4_Jquery_Basics/jquery_basics.html" class="roadmap-item m4">
+                  <div class="roadmap-num">04</div>
+                  <div class="roadmap-info">
+                    <strong>مقدمة في مكتبة jQuery</strong>
+                    <span dir="ltr" style="display:inline-block;">4_Jquery_Basics/jquery_basics.html</span>
+                  </div>
+                  <div class="roadmap-status" id="status-m4"></div>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Course Modules Directory (Exact Order: 01 -> 04)
+         ================================================================== -->
+    <section class="module-section" id="modules">
+      <div class="container">
+        <div class="section-header">
+          <h2>وحدات الدورة التعليمية (بالترتيب المعتمد)</h2>
+          <p>اختر الوحدة للانتقال إلى صفحتها المستقلة التي تضم المحاضرة النظرية الكاملة والتطبيق العملي المباشر</p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- 01. Session Storage -->
+          <article class="portal-card" data-accent="m1">
+            <div>
+              <div class="portal-card-head">
+                <span class="module-kicker" style="margin:0;">الوحدة 01 · Web Storage</span>
+                <span id="card-status-m1" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">غير مكتملة</span>
+              </div>
+              <h3 class="portal-card-title">تخزين بيانات الجلسة المؤقتة (Session Storage)</h3>
+              <p class="portal-card-desc">
+                دراسة معمارية الجلسة المعزولة على مستوى تبويب المتصفح الواحد (Tab-Isolated Context)، الصمود عند التحديث (F5) والمحو التلقائي عند إغلاق التبويب، مع تطبيق عملي لحفظ المسودة وعداد التحديثات.
+              </p>
+            </div>
+            <div class="portal-tags">
+              <span class="portal-tag">~5 MB / Tab</span>
+              <span class="portal-tag">Tab-Isolated</span>
+              <span class="portal-tag">Auto-Cleared</span>
+              <span class="portal-tag">تطبيق المسودة</span>
+            </div>
+            <div class="portal-card-foot">
+              <span class="file-path-chip">2_Session_Storage/sessionstorage.html</span>
+              <a href="2_Session_Storage/sessionstorage.html" class="btn btn-sm btn-accent">دخول الوحدة 01 ←</a>
+            </div>
+          </article>
+
+          <!-- 02. Local Storage -->
+          <article class="portal-card" data-accent="m2">
+            <div>
+              <div class="portal-card-head">
+                <span class="module-kicker" style="margin:0;">الوحدة 02 · Persistent Storage</span>
+                <span id="card-status-m2" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">غير مكتملة</span>
+              </div>
+              <h3 class="portal-card-title">التخزين المحلي الدائم (Local Storage)</h3>
+              <p class="portal-card-desc">
+                التخزين الدائم على جانب العميل لحل مشكلة HTTP عديم الحالة، الدوال الأربع (CRUD)، التسلسل عبر <code>JSON.stringify</code> و <code>JSON.parse</code>، وحماية البيانات من ثغرات XSS، مع تطبيق قائمة مهام الطالب.
+              </p>
+            </div>
+            <div class="portal-tags">
+              <span class="portal-tag">5 – 10 MB</span>
+              <span class="portal-tag">JSON CRUD</span>
+              <span class="portal-tag">XSS Security</span>
+              <span class="portal-tag">قائمة المهام</span>
+            </div>
+            <div class="portal-card-foot">
+              <span class="file-path-chip">1_Local_Storage/localstorage.html</span>
+              <a href="1_Local_Storage/localstorage.html" class="btn btn-sm btn-accent">دخول الوحدة 02 ←</a>
+            </div>
+          </article>
+
+          <!-- 03. HTTP Cookies -->
+          <article class="portal-card" data-accent="m3">
+            <div>
+              <div class="portal-card-head">
+                <span class="module-kicker" style="margin:0;">الوحدة 03 · HTTP State</span>
+                <span id="card-status-m3" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">غير مكتملة</span>
+              </div>
+              <h3 class="portal-card-title">معمارية ملفات تعريف الارتباط (HTTP Cookies)</h3>
+              <p class="portal-card-desc">
+                تبادل ترويسات <code>Set-Cookie</code> و <code>Cookie</code> مع الخادم، سعة 4KB، التحكم بالعمر الزمني (<code>Max-Age</code>)، ورايات الأمان (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>)، مع تطبيق تفضيلات المستخدم ومحاكاة مخاطر التتبع.
+              </p>
+            </div>
+            <div class="portal-tags">
+              <span class="portal-tag">~4 KB</span>
+              <span class="portal-tag">HTTP Headers</span>
+              <span class="portal-tag">HttpOnly / SameSite</span>
+              <span class="portal-tag">عمر زمني 30s</span>
+            </div>
+            <div class="portal-card-foot">
+              <span class="file-path-chip">3_Cookies/cookies.html</span>
+              <a href="3_Cookies/cookies.html" class="btn btn-sm btn-accent">دخول الوحدة 03 ←</a>
+            </div>
+          </article>
+
+          <!-- 04. Introduction to jQuery -->
+          <article class="portal-card" data-accent="m4">
+            <div>
+              <div class="portal-card-head">
+                <span class="module-kicker" style="margin:0;">الوحدة 04 · jQuery 3.7.1</span>
+                <span id="card-status-m4" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">غير مكتملة</span>
+              </div>
+              <h3 class="portal-card-title">مقدمة وأساسيات مكتبة jQuery</h3>
+              <p class="portal-card-desc">
+                القاعدة الذهبية <code>$(selector).action()</code>، حدث <code>$(document).ready()</code>، التلاعب بالمحتوى والأنماط، محرك التأثيرات البصرية، وتفويض الأحداث (Event Delegation)، مع معمل jQuery 3.7.1 التفاعلي وملف المحاضرة PDF.
+              </p>
+            </div>
+            <div class="portal-tags">
+              <span class="portal-tag">$(selector).action()</span>
+              <span class="portal-tag">Effects</span>
+              <span class="portal-tag">Event Delegation</span>
+              <span class="portal-tag">PDF + Lab</span>
+            </div>
+            <div class="portal-card-foot">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="4_Jquery_Basics/jqury.pdf" target="_blank" class="btn btn-sm btn-secondary">ملف PDF 📄</a>
+                <a href="4_Jquery_Basics/jquery_basics.html" class="btn btn-sm btn-accent">دخول الوحدة 04 ←</a>
+              </div>
+              <span class="file-path-chip">4_Jquery_Basics/jquery_basics.html</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Master Comparison Matrix (Quick Reference on Portal)
+         ================================================================== -->
+    <section class="module-section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2>المقارنة السريعة بين آليات التخزين الثلاث</h2>
+          <p>مرجع سريع يوضح الفروق الجوهرية بين Session Storage و Local Storage و HTTP Cookies</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>المعيار</th>
+                <th><span class="pill-tag pill-m1">01 · Session Storage</span></th>
+                <th><span class="pill-tag pill-m2">02 · Local Storage</span></th>
+                <th><span class="pill-tag pill-m3">03 · HTTP Cookies</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>السعة التخزينية</strong></td>
+                <td>~5 MB</td>
+                <td>5 – 10 MB</td>
+                <td>~4 KB</td>
+              </tr>
+              <tr>
+                <td><strong>العمر الزمني</strong></td>
+                <td>ينتهي فور إغلاق التبويب</td>
+                <td>دائم حتى الحذف اليدوي أو البرمجي</td>
+                <td>قابل للتحديد (Max-Age / Expires)</td>
+              </tr>
+              <tr>
+                <td><strong>نطاق المشاركة</strong></td>
+                <td>التبويب الواحد فقط (Tab-Isolated)</td>
+                <td>جميع تبويبات نفس النطاق (Origin)</td>
+                <td>النطاق والمسار (Domain &amp; Path)</td>
+              </tr>
+              <tr>
+                <td><strong>الإرسال للخادم (HTTP)</strong></td>
+                <td>لا يُرسل تلقائياً</td>
+                <td>لا يُرسل تلقائياً</td>
+                <td>نعم، يُرسل تلقائياً مع كل طلب</td>
+              </tr>
+              <tr>
+                <td><strong>الحماية من XSS</strong></td>
+                <td>مكشوف لـ JavaScript</td>
+                <td>مكشوف لـ JavaScript</td>
+                <td>يمكن حمايته براية <code>HttpOnly</code></td>
+              </tr>
+              <tr>
+                <td><strong>الاستخدام الأمثل</strong></td>
+                <td>مسودات مؤقتة، نماذج متعددة الخطوات</td>
+                <td>تفضيلات الواجهة، الثيم، المهام المحلية</td>
+                <td>جلسات المصادقة الآمنة (Auth Sessions)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer — Abdullah Al-Hiami Design
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap">
+          <img src="White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div>
+          <strong style="display:block;font-size:15.5px;">مقرر تقنيات وتطوير تطبيقات الويب — المعمل الثالث</strong>
+          <span style="font-size:13px;color:var(--text-muted);">
+            01 Session Storage · 02 Local Storage · 03 HTTP Cookies · 04 Introduction to jQuery
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-credit">
+        <span>Redesigned by Abdullah Al-Hiami Design</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

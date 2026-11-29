@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Session Storage — Redesigned by Abdullah Al-Hiami Design</title>
+  <link rel="icon" type="image/png" href="../White-01.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">الوحدة 01 · Session Storage</span>
+          <span class="brand-sub">Redesigned by Abdullah Al-Hiami Design</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="sessionstorage.html" class="active">01 · Session Storage</a></li>
+        <li><a href="../1_Local_Storage/localstorage.html">02 · Local Storage</a></li>
+        <li><a href="../3_Cookies/cookies.html">03 · Cookies</a></li>
+        <li><a href="../4_Jquery_Basics/jquery_basics.html">04 · jQuery</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <a href="../index.html" class="btn btn-sm btn-secondary">← البوابة</a>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-page-wrap">
+    <div class="container">
+      <article class="module-shell" data-accent="m1">
+        <div class="module-top">
+          <div>
+            <div class="module-kicker">الوحدة 01 · Web Storage API</div>
+            <h1 class="module-heading">تخزين بيانات الجلسة المؤقتة (Session Storage)</h1>
+            <p class="module-subtitle">
+              آلية تخزين معزولة على مستوى التبويب الواحد (Tab-Isolated Context) تحافظ على بيانات المستخدم عند التحديث (F5) وتُمحى تلقائياً فور إغلاق التبويب.
+            </p>
+          </div>
+          <div class="module-top-actions">
+            <button class="btn btn-sm btn-outline-accent complete-btn" data-module="m1" type="button">✓ تحديد الوحدة كمكتملة</button>
+          </div>
+        </div>
+
+        <div class="module-body">
+          <!-- Specs -->
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">السعة التخزينية</div>
+              <div class="spec-val">~5 MB / Tab</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">العمر الزمني</div>
+              <div class="spec-val">ينتهي بإغلاق التبويب</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">نطاق المشاركة</div>
+              <div class="spec-val">معزول لكل تبويب (Tab)</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">الإرسال للخادم</div>
+              <div class="spec-val">لا يُرسل مع HTTP</div>
+            </div>
+          </div>
+
+          <!-- Theory & Code -->
+          <div class="content-grid">
+            <div class="theory-box">
+              <h4>المفاهيم المعمارية الأساسية</h4>
+              <ul class="theory-list">
+                <li><strong>عزل الجلسة (Tab Isolation):</strong> فتح نفس الموقع في تبويبين مختلفين يُنشئ مساحة <code>sessionStorage</code> مستقلة تماماً لكل تبويب.</li>
+                <li><strong>الصمود عند التحديث (Reload Persistence):</strong> الضغط على <code>F5</code> أو إعادة تحميل الصفحة لا يمسح البيانات؛ بل تبقى محفوظة طوال عمر التبويب.</li>
+                <li><strong>المحو التلقائي:</strong> فور إغلاق التبويب أو نافذة المتصفح، يقوم المتصفح بتنظيف جميع المفاتيح تلقائياً، مما يجعله مثالياً للبيانات المؤقتة.</li>
+                <li><strong>حالات الاستخدام المثالية:</strong> نماذج التسجيل متعددة الخطوات (Multi-step Wizards)، مسودات الرسائل، حالة الفلاتر المؤقتة، وتدفقات الدفع.</li>
+              </ul>
+
+              <div class="arch-diagram">
+                <div class="arch-node">Tab A<small>sessionStorage #1</small></div>
+                <div class="arch-arrow">≠</div>
+                <div class="arch-node">Tab B<small>sessionStorage #2</small></div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">إغلاق التبويب<small>Auto-Cleared</small></div>
+              </div>
+
+              <div class="callout warn">
+                <strong>تنبيه تقني:</strong> جميع القيم تُحفظ كنصوص (Strings) فقط. عند قراءة أرقام مثل عداد التحديثات، استخدم <code>Number()</code> لتجنب دمج النصوص بدلاً من الجمع الرياضي.
+              </div>
+            </div>
+
+            <div>
+              <div class="code-window">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">2_Session_Storage/index.js</span>
+                  <button class="copy-btn" type="button" data-copy="code-m1">Copy</button>
+                </div>
+                <pre id="code-m1"><span class="tok-cm">// 1. حفظ واسترجاع عداد التحديثات في التبويب</span>
+<span class="tok-kw">let</span> savedCount = sessionStorage.<span class="tok-fn">getItem</span>(<span class="tok-str">"tab_reloads"</span>);
+<span class="tok-kw">let</span> count = savedCount === <span class="tok-kw">null</span> ? <span class="tok-num">0</span> : <span class="tok-fn">Number</span>(savedCount);
+count = count + <span class="tok-num">1</span>;
+sessionStorage.<span class="tok-fn">setItem</span>(<span class="tok-str">"tab_reloads"</span>, count);
+
+<span class="tok-cm">// 2. الحفظ الفوري للمسودة أثناء الكتابة</span>
+<span class="tok-kw">function</span> <span class="tok-fn">saveDraft</span>() {
+  sessionStorage.<span class="tok-fn">setItem</span>(<span class="tok-str">"draft_name"</span>, fullName.value);
+  sessionStorage.<span class="tok-fn">setItem</span>(<span class="tok-str">"draft_notes"</span>, notes.value);
+}
+
+<span class="tok-cm">// 3. مسح الجلسة عند الإرسال</span>
+<span class="tok-kw">function</span> <span class="tok-fn">submitForm</span>() {
+  sessionStorage.<span class="tok-fn">clear</span>();
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab (Powered by 2_Session_Storage/index.js) -->
+          <div class="playground" style="margin-bottom:28px;">
+            <div class="playground-header">
+              <div class="playground-title">
+                <span class="live-dot"></span>
+                <span>التطبيق العملي المباشر: حفظ المسودة المؤقتة وعداد تحديثات التبويب</span>
+              </div>
+              <span class="pill-tag pill-m1" style="font-size:13.5px;padding:6px 14px;">
+                عدد مرات تحديث هذا التبويب: <strong id="visitCounter">0</strong>
+              </span>
+            </div>
+
+            <div class="lab-panel">
+              <p style="margin:0 0 14px;color:var(--text-secondary);font-size:14.5px;">
+                اكتب بياناتك، اضغط <code>F5</code> (ستبقى محفوظة ويزداد العداد)، ثم افتح نفس الرابط في تبويب جديد (ستبدأ من الصفر).
+              </p>
+
+              <label class="lab-label" for="fullName">الاسم الكامل</label>
+              <input type="text" id="fullName" class="lab-input" placeholder="اكتب اسمك الكامل..." oninput="saveDraft()" />
+
+              <label class="lab-label" for="notes">ملاحظات المسودة</label>
+              <textarea id="notes" class="lab-textarea" rows="4" placeholder="اكتب ملاحظاتك هنا ثم أعد تحميل الصفحة..." oninput="saveDraft()"></textarea>
+
+              <div class="lab-btn-row">
+                <button type="button" class="btn btn-accent" onclick="submitForm()">إرسال النموذج ومسح الجلسة</button>
+                <button type="button" class="btn btn-secondary" onclick="location.reload()">تحديث الصفحة (F5)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self-Check Mini Quiz -->
+          <div class="quiz-card mini-quiz" style="padding:24px;" data-correct="1" data-explanation="بيانات sessionStorage مرتبطة بدورة حياة التبويب الواحد؛ تصمد عند F5 وتُمحى تلقائياً عند إغلاق التبويب.">
+            <h4 style="margin:0 0 12px;font-size:16.5px;">🎯 سؤال سريع للتحقق من الفهم:</h4>
+            <p style="margin:0 0 14px;font-weight:700;">ماذا يحدث للبيانات المحفوظة في <code>sessionStorage</code> عند إغلاق تبويب المتصفح؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt">تبقى محفوظة للأبد حتى يمسحها المستخدم</button>
+              <button type="button" class="quiz-opt">تُحذف تلقائياً فور إغلاق التبويب</button>
+              <button type="button" class="quiz-opt">تُرسل إلى الخادم تلقائياً مع طلب HTTP</button>
+              <button type="button" class="quiz-opt">تُشارك مع جميع التبويبات الأخرى فوراً</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <!-- Ordered Module Navigation -->
+          <div class="lab-nav-bar">
+            <a href="../index.html" class="btn btn-sm btn-secondary">← العودة إلى البوابة الرئيسية</a>
+            <a href="../1_Local_Storage/localstorage.html" class="btn btn-sm btn-primary">الوحدة التالية: 02 · Local Storage →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Logo" class="logo-light" />
+        </div>
+        <div>
+          <strong style="display:block;">الوحدة 01 · Session Storage API</strong>
+          <span style="font-size:13px;color:var(--text-muted);">معمل تقنيات الويب 3 · 2_Session_Storage/sessionstorage.html</span>
+        </div>
+      </div>
+      <div class="footer-credit"><span>Redesigned by Abdullah Al-Hiami Design</span></div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

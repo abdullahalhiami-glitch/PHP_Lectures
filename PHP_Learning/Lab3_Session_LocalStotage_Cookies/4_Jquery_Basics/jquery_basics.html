@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · Introduction to jQuery — Redesigned by Abdullah Al-Hiami Design</title>
+  <link rel="icon" type="image/png" href="../White-01.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .section-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; }
+    .section-card h3 { margin: 0 0 12px; font-size: 16.5px; }
+    .box { margin-top: 14px; padding: 20px; border-radius: 12px; background: linear-gradient(135deg, rgba(14,165,233,.18), rgba(59,130,246,.18)); border: 1px solid var(--m4-border); text-align: center; font-weight: 700; }
+    .highlight { background: rgba(245, 158, 11, 0.2) !important; border: 1px solid var(--warning) !important; padding: 10px 14px; border-radius: 10px; color: var(--warning) !important; }
+    #studentsList { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    #studentsList li { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 10px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+    #studentsList .delete-btn { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239,68,68,.35); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700; }
+    #studentsList .delete-btn:hover { background: var(--danger); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">الوحدة 04 · Introduction to jQuery</span>
+          <span class="brand-sub">Redesigned by Abdullah Al-Hiami Design</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../2_Session_Storage/sessionstorage.html">01 · Session Storage</a></li>
+        <li><a href="../1_Local_Storage/localstorage.html">02 · Local Storage</a></li>
+        <li><a href="../3_Cookies/cookies.html">03 · Cookies</a></li>
+        <li><a href="jquery_basics.html" class="active">04 · jQuery</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <a href="../index.html" class="btn btn-sm btn-secondary">← البوابة</a>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-page-wrap">
+    <div class="container">
+      <article class="module-shell" data-accent="m4">
+        <div class="module-top">
+          <div>
+            <div class="module-kicker">الوحدة 04 · jQuery 3.7.1 Fundamentals</div>
+            <h1 class="module-heading">مقدمة وأساسيات مكتبة jQuery</h1>
+            <p class="module-subtitle">
+              مكتبة JavaScript الشهيرة ("Write Less, Do More") لتبسيط اختيار عناصر DOM، إدارة الأحداث، التأثيرات البصرية، وتفويض الأحداث للعناصر الديناميكية.
+            </p>
+          </div>
+          <div class="module-top-actions">
+            <a href="jqury.pdf" target="_blank" class="btn btn-sm btn-secondary">ملف المحاضرة PDF 📄</a>
+            <button class="btn btn-sm btn-outline-accent complete-btn" data-module="m4" type="button">✓ تحديد الوحدة كمكتملة</button>
+          </div>
+        </div>
+
+        <div class="module-body">
+          <!-- Specs -->
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">القاعدة الذهبية</div>
+              <div class="spec-val" dir="ltr">$(selector).action()</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">نقطة البداية الآمنة</div>
+              <div class="spec-val" dir="ltr">$(document).ready()</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">الإصدار المحلي</div>
+              <div class="spec-val">jQuery 3.7.1 Min</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">تفويض الأحداث</div>
+              <div class="spec-val" dir="ltr">.on("click", ".child")</div>
+            </div>
+          </div>
+
+          <!-- Theory & Code -->
+          <div class="content-grid">
+            <div class="theory-box">
+              <h4>ركائز jQuery الأربع الأساسية</h4>
+              <ul class="theory-list">
+                <li><strong>النشأة والتوافق:</strong> أُطلقت عام 2006 على يد John Resig لتوحيد التعامل مع DOM عبر المتصفحات وتقليل حجم الشيفرة البرمجية.</li>
+                <li><strong>التلاعب بالمحتوى والأنماط:</strong> دوال <code>.text()</code> للنص الآمن، <code>.html()</code> لإدراج وسوم، <code>.css()</code> للتنسيق المباشر، و<code>.toggleClass()</code> لتبديل الأصناف.</li>
+                <li><strong>محرك التأثيرات البصرية:</strong> إنشاء حركات سلسة بسطر واحد مثل <code>.hide(400)</code>، <code>.show(400)</code>، <code>.fadeToggle(500)</code>، و<code>.slideToggle(500)</code>.</li>
+                <li><strong>تفويض الأحداث (Event Delegation):</strong> ربط الحدث بالعنصر الأب عبر <code>$("#studentsList").on("click", ".delete-btn", fn)</code> لضمان عمله حتى على العناصر المضافة ديناميكياً عبر <code>.append()</code>.</li>
+              </ul>
+
+              <div class="arch-diagram">
+                <div class="arch-node">$<small>jQuery Factory</small></div>
+                <div class="arch-arrow">+</div>
+                <div class="arch-node" dir="ltr">("#id / .class")<small>CSS Selector</small></div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node" dir="ltr">.action()<small>Chainable Method</small></div>
+              </div>
+
+              <div class="callout">
+                <strong>ميزة التسلسل (Method Chaining):</strong> يمكنك دمج عدة دوال على نفس العنصر في سطر واحد، مثل: <code>$("#effectBox").addClass("active").fadeIn(300);</code>
+              </div>
+            </div>
+
+            <div>
+              <div class="code-window">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">4_Jquery_Basics/index.js</span>
+                  <button class="copy-btn" type="button" data-copy="code-m4">Copy</button>
+                </div>
+                <pre id="code-m4"><span class="tok-fn">$</span>(document).<span class="tok-fn">ready</span>(<span class="tok-kw">function</span> () {
+  <span class="tok-cm">// 1. التلاعب بالمحتوى والتنسيق</span>
+  <span class="tok-fn">$</span>(<span class="tok-str">"#btnChangeText"</span>).<span class="tok-fn">click</span>(() => <span class="tok-fn">$</span>(<span class="tok-str">"#demoText"</span>).<span class="tok-fn">text</span>(<span class="tok-str">"تم التغيير!"</span>));
+  <span class="tok-fn">$</span>(<span class="tok-str">"#btnToggleClass"</span>).<span class="tok-fn">click</span>(() => <span class="tok-fn">$</span>(<span class="tok-str">"#demoText"</span>).<span class="tok-fn">toggleClass</span>(<span class="tok-str">"highlight"</span>));
+
+  <span class="tok-cm">// 2. التأثيرات البصرية</span>
+  <span class="tok-fn">$</span>(<span class="tok-str">"#btnFade"</span>).<span class="tok-fn">click</span>(() => <span class="tok-fn">$</span>(<span class="tok-str">"#effectBox"</span>).<span class="tok-fn">fadeToggle</span>(<span class="tok-num">500</span>));
+  <span class="tok-fn">$</span>(<span class="tok-str">"#btnSlide"</span>).<span class="tok-fn">click</span>(() => <span class="tok-fn">$</span>(<span class="tok-str">"#effectBox"</span>).<span class="tok-fn">slideToggle</span>(<span class="tok-num">500</span>));
+
+  <span class="tok-cm">// 3. تفويض الأحداث للعناصر الديناميكية</span>
+  <span class="tok-fn">$</span>(<span class="tok-str">"#studentsList"</span>).<span class="tok-fn">on</span>(<span class="tok-str">"click"</span>, <span class="tok-str">".delete-btn"</span>, <span class="tok-kw">function</span> () {
+    <span class="tok-fn">$</span>(<span class="tok-kw">this</span>).<span class="tok-fn">parent</span>().<span class="tok-fn">fadeOut</span>(<span class="tok-num">300</span>, <span class="tok-kw">function</span> () {
+      <span class="tok-fn">$</span>(<span class="tok-kw">this</span>).<span class="tok-fn">remove</span>();
+    });
+  });
+});</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab (Powered by local jquery-3.7.1.min.js + 4_Jquery_Basics/index.js) -->
+          <div class="playground" style="margin-bottom:28px;">
+            <div class="playground-header">
+              <div class="playground-title">
+                <span class="live-dot"></span>
+                <span>التطبيق العملي المباشر: معمل jQuery 3.7.1 التفاعلي</span>
+              </div>
+              <span class="pill-tag" style="background:var(--m4-soft);color:var(--m4-color);">Live jQuery 3.7.1</span>
+            </div>
+
+            <!-- 1. DOM Manipulation -->
+            <div class="section-card">
+              <h3>1. المحددات وتغيير النصوص والتنسيق (<code>text</code>, <code>html</code>, <code>css</code>, <code>toggleClass</code>)</h3>
+              <p id="demoText" style="margin:0 0 14px;color:var(--text-secondary);">هذا نص تجريبي يمكن تغييره أو تنسيقه بسطر واحد في jQuery.</p>
+              <div class="lab-btn-row">
+                <button id="btnChangeText" type="button" class="btn btn-sm btn-accent">تغيير النص (<span dir="ltr">.text</span>)</button>
+                <button id="btnChangeHtml" type="button" class="btn btn-sm btn-secondary">إضافة وسم HTML (<span dir="ltr">.html</span>)</button>
+                <button id="btnToggleClass" type="button" class="btn btn-sm btn-secondary">تبديل التنسيق (<span dir="ltr">.toggleClass</span>)</button>
+                <button id="btnCss" type="button" class="btn btn-sm btn-danger">تغيير اللون مباشرة (<span dir="ltr">.css</span>)</button>
+              </div>
+            </div>
+
+            <!-- 2. Effects -->
+            <div class="section-card">
+              <h3>2. دوال التأثيرات البصرية (<code>hide</code>, <code>show</code>, <code>fadeToggle</code>, <code>slideToggle</code>)</h3>
+              <div class="lab-btn-row">
+                <button id="btnHide" type="button" class="btn btn-sm btn-accent">إخفاء (<span dir="ltr">.hide</span>)</button>
+                <button id="btnShow" type="button" class="btn btn-sm btn-accent">إظهار (<span dir="ltr">.show</span>)</button>
+                <button id="btnFade" type="button" class="btn btn-sm btn-secondary">تلاشي (<span dir="ltr">.fadeToggle</span>)</button>
+                <button id="btnSlide" type="button" class="btn btn-sm btn-secondary">انزلاق (<span dir="ltr">.slideToggle</span>)</button>
+              </div>
+              <div id="effectBox" class="box">صندوق التأثيرات — راقب كيف يتفاعل مع دوال jQuery!</div>
+            </div>
+
+            <!-- 3. Events -->
+            <div class="section-card">
+              <h3>3. الأحداث التفاعلية مع حقول الإدخال (<code>keyup</code>, <code>focus</code>, <code>blur</code>, <code>val</code>)</h3>
+              <input type="text" id="liveInput" class="lab-input" placeholder="اكتب اسمك هنا..." />
+              <p style="margin:0;">المعاينة الفورية: <strong id="livePreview" style="color:var(--m4-color);">---</strong></p>
+            </div>
+
+            <!-- 4. Dynamic Elements & Delegation -->
+            <div class="section-card" style="margin-bottom:0;">
+              <h3>4. إضافة وحذف العناصر ديناميكياً (<code>append</code>, <code>on</code>, <code>remove</code>)</h3>
+              <input type="text" id="studentItem" class="lab-input" placeholder="أدخل اسم طالب جديد..." />
+              <button id="btnAddStudent" type="button" class="btn btn-sm btn-accent">+ إضافة للقائمة (<span dir="ltr">.append</span>)</button>
+              <ul id="studentsList">
+                <li><span>أحمد علي</span> <button class="danger delete-btn" type="button">حذف</button></li>
+                <li><span>سارة محمد</span> <button class="danger delete-btn" type="button">حذف</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Self-Check Mini Quiz -->
+          <div class="quiz-card mini-quiz" style="padding:24px;" data-correct="0" data-explanation="تفويض الأحداث (Event Delegation) يربط المستمع بالعنصر الأب الثابت فيلتقط نقرات العناصر المضافة ديناميكياً عبر .append() تلقائياً.">
+            <h4 style="margin:0 0 12px;font-size:16.5px;">🎯 سؤال سريع للتحقق من الفهم:</h4>
+            <p style="margin:0 0 14px;font-weight:700;">كيف نضمن استجابة زر حذف تمت إضافته ديناميكياً عبر <code>.append()</code> للحدث <code>click</code>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt">باستخدام تفويض الأحداث .on("click", ".delete-btn", fn) على الأب</button>
+              <button type="button" class="quiz-opt">باستخدام دالة .css() فقط</button>
+              <button type="button" class="quiz-opt">بإعادة تحميل الصفحة بعد كل إضافة</button>
+              <button type="button" class="quiz-opt">لا يمكن ربط أحداث لعناصر ديناميكية في jQuery</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <!-- Ordered Module Navigation -->
+          <div class="lab-nav-bar">
+            <a href="../3_Cookies/cookies.html" class="btn btn-sm btn-secondary">← السابق: 03 · HTTP Cookies</a>
+            <a href="../index.html" class="btn btn-sm btn-primary">العودة إلى البوابة الرئيسية ✓</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Logo" class="logo-light" />
+        </div>
+        <div>
+          <strong style="display:block;">الوحدة 04 · Introduction to jQuery</strong>
+          <span style="font-size:13px;color:var(--text-muted);">معمل تقنيات الويب 3 · 4_Jquery_Basics/jquery_basics.html</span>
+        </div>
+      </div>
+      <div class="footer-credit"><span>Redesigned by Abdullah Al-Hiami Design</span></div>
+    </div>
+  </footer>
+
+  <script src="jquery-3.7.1.min.js"></script>
+  <script src="index.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

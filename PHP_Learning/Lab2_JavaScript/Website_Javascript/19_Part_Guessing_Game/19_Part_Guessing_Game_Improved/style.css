@@ -1,0 +1,30 @@
+body{
+    font-family: verdana;
+    text-align: center;
+    font-size: 2em;
+}
+label{
+    font-family: verdana;
+    text-align: center;
+    font-size: 1em;
+}
+
+#myH3{
+    color:blue;
+    font-weight: 200px;
+}
+
+.buttons{
+    padding: 10px 20px;
+    font-size: 1.5em;
+    color:#191a02;
+    background-color: oklch(90.131% 0.11422 159.046);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: backgrourd-color 0.25s;
+}
+
+.buttons:hover{
+    background-color: oklch(80.49% 0.20465 151.986);
+}
+

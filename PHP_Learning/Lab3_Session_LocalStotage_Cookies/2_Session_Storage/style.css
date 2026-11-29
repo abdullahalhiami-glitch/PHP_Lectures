@@ -1,0 +1,41 @@
+body {
+    font-family: Tahoma, sans-serif;
+    max-width: 520px;
+    margin: 40px auto;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+input,
+textarea,
+button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #2a9d8f;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.badge {
+    background: #e9c46a;
+    padding: 6px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    font-weight: bold;
+}

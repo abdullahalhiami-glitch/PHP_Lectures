@@ -1,0 +1,9 @@
+body{
+    font-family: verdana;
+    text-align: center;
+}
+
+#myOutput{
+    color:blue;
+    font-weight: 200px;
+}

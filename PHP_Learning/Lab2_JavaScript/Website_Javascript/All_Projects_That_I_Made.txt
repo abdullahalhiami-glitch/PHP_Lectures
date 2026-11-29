@@ -1,0 +1,26 @@
+6_Part_Six_Constanst = A circle program that calculate the circumference of a circle
+
+7_Part_Seven_Counter_Program = A counter program using html,css,javascript
+
+9_Part_Nine_Random_Number_Generator = Random_Number_Generator
+
+10_Part_Ten_If_Statement = 
+            1. HTML checkbox or radio button element checks if the user is subscriped or not
+            2. Age checker
+            3. Purchase discount program if the price more than $100
+
+11_Part_Eleven_Switch = 
+            1. Switch is for multi conditions instead of using if, A days program, you enter a number and it gives you the day.
+            2. A score grade by the letters A, B, C, D, F for the grades of the students marks
+
+12_Part_String_Methods = String manipulation
+
+19_Part_Guessing_Game = Guessing Game using while and everything you studued eariler.
+
+22_Part_Temperature_Conversion_Program = using functions and the formula for the conversion
+
+26_Part_Dice_Roller = this with use images and other stuff
+
+27_Part_Password_Generator = using the two methods 
+                            1. using pure javascript
+                            2. using html,css, and javascript

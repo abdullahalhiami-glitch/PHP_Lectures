@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · Local Storage — Redesigned by Abdullah Al-Hiami Design</title>
+  <link rel="icon" type="image/png" href="../White-01.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    #taskList { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
+    #taskList li { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 10px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+    #taskList li button.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239,68,68,.35); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700; }
+    #taskList li button.danger:hover { background: var(--danger); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Abdullah Al-Hiami Design Logo" class="logo-light" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">الوحدة 02 · Local Storage</span>
+          <span class="brand-sub">Redesigned by Abdullah Al-Hiami Design</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../2_Session_Storage/sessionstorage.html">01 · Session Storage</a></li>
+        <li><a href="localstorage.html" class="active">02 · Local Storage</a></li>
+        <li><a href="../3_Cookies/cookies.html">03 · Cookies</a></li>
+        <li><a href="../4_Jquery_Basics/jquery_basics.html">04 · jQuery</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <a href="../index.html" class="btn btn-sm btn-secondary">← البوابة</a>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-page-wrap">
+    <div class="container">
+      <article class="module-shell" data-accent="m2">
+        <div class="module-top">
+          <div>
+            <div class="module-kicker">الوحدة 02 · Persistent Client Storage</div>
+            <h1 class="module-heading">التخزين المحلي الدائم (Local Storage)</h1>
+            <p class="module-subtitle">
+              قاعدة بيانات مفتاح-قيمة دائمة على جانب العميل تبقى محفوظة حتى بعد إغلاق المتصفح وإعادة تشغيل الجهاز، وتُشارك بين جميع التبويبات ضمن نفس النطاق (Same Origin).
+            </p>
+          </div>
+          <div class="module-top-actions">
+            <button class="btn btn-sm btn-outline-accent complete-btn" data-module="m2" type="button">✓ تحديد الوحدة كمكتملة</button>
+          </div>
+        </div>
+
+        <div class="module-body">
+          <!-- Specs -->
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">السعة التخزينية</div>
+              <div class="spec-val">5 – 10 MB / Origin</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">العمر الزمني</div>
+              <div class="spec-val">دائم (حتى الحذف اليدوي)</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">نطاق المشاركة</div>
+              <div class="spec-val">كل تبويبات نفس النطاق</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">الإرسال للخادم</div>
+              <div class="spec-val">لا يُرسل مع HTTP</div>
+            </div>
+          </div>
+
+          <!-- Theory & Code -->
+          <div class="content-grid">
+            <div class="theory-box">
+              <h4>المفاهيم المعمارية والتسلسل عبر JSON</h4>
+              <ul class="theory-list">
+                <li><strong>حل مشكلة HTTP عديم الحالة:</strong> يتيح لتطبيقات الويب حفظ التفضيلات (مثل الوضع الليلي، اللغة، وقوائم المهام) محلياً دون إثقال الخادم.</li>
+                <li><strong>الدوال الأربع (CRUD):</strong> <code>setItem(k, v)</code> للإنشاء/التعديل، <code>getItem(k)</code> للقراءة، <code>removeItem(k)</code> للحذف، و<code>clear()</code> لمسح النطاق.</li>
+                <li><strong>التسلسل (JSON Serialization):</strong> لأن <code>localStorage</code> يقبل النصوص فقط، نستخدم <code>JSON.stringify()</code> لحفظ المصفوفات والكائنات و<code>JSON.parse()</code> لاسترجاعها.</li>
+                <li><strong>الأمن السيبراني (XSS):</strong> أي سكربت يعمل على الصفحة يمكنه قراءة <code>localStorage</code>؛ لذلك <strong>لا تخزّن أبداً</strong> كلمات المرور أو رموز المصادقة الحساسة (JWT) فيه!</li>
+              </ul>
+
+              <div class="arch-diagram">
+                <div class="arch-node">JS Array<small>["Task 1", "Task 2"]</small></div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">JSON.stringify()<small>Text Serialization</small></div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">localStorage<small>Persistent Disk</small></div>
+              </div>
+
+              <div class="callout warn">
+                <strong>قاعدة أمنية ذهبية:</strong> استخدم <code>localStorage</code> لبيانات الواجهة غير الحساسة فقط، واحمِ بيانات المصادقة عبر <code>HttpOnly Cookies</code>.
+              </div>
+            </div>
+
+            <div>
+              <div class="code-window">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">1_Local_Storage/index.js</span>
+                  <button class="copy-btn" type="button" data-copy="code-m2">Copy</button>
+                </div>
+                <pre id="code-m2"><span class="tok-kw">const</span> STORAGE_KEY = <span class="tok-str">"student_tasks"</span>;
+
+<span class="tok-cm">// قراءة المصفوفة وتحويلها من نص JSON</span>
+<span class="tok-kw">function</span> <span class="tok-fn">getTasks</span>() {
+  <span class="tok-kw">const</span> data = localStorage.<span class="tok-fn">getItem</span>(STORAGE_KEY);
+  <span class="tok-kw">return</span> data !== <span class="tok-kw">null</span> ? JSON.<span class="tok-fn">parse</span>(data) : [];
+}
+
+<span class="tok-cm">// إضافة مهمة وحفظها في localStorage</span>
+<span class="tok-kw">function</span> <span class="tok-fn">addTask</span>() {
+  <span class="tok-kw">const</span> tasks = <span class="tok-fn">getTasks</span>();
+  tasks.<span class="tok-fn">push</span>(taskInput.value.trim());
+  localStorage.<span class="tok-fn">setItem</span>(STORAGE_KEY, JSON.<span class="tok-fn">stringify</span>(tasks));
+}
+
+<span class="tok-cm">// مسح جميع البيانات</span>
+<span class="tok-kw">function</span> <span class="tok-fn">clearAllTasks</span>() {
+  localStorage.<span class="tok-fn">removeItem</span>(STORAGE_KEY);
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab (Powered by 1_Local_Storage/index.js) -->
+          <div class="playground" style="margin-bottom:28px;">
+            <div class="playground-header">
+              <div class="playground-title">
+                <span class="live-dot"></span>
+                <span>التطبيق العملي المباشر: قائمة مهام الطالب الدائمة (localStorage)</span>
+              </div>
+              <span class="pill-tag pill-m2">JSON Persistent</span>
+            </div>
+
+            <div class="lab-panel">
+              <p style="margin:0 0 14px;color:var(--text-secondary);font-size:14.5px;">
+                أضف مهامك، ثم أعد تحميل الصفحة أو أغلق المتصفح بالكامل وافتحه مجدداً لتتحقق من بقاء البيانات.
+              </p>
+
+              <label class="lab-label" for="taskInput">مهمة جديدة</label>
+              <input type="text" id="taskInput" class="lab-input" placeholder="اكتب مهمة جديدة..." />
+              <div class="lab-btn-row">
+                <button type="button" class="btn btn-accent" onclick="addTask()">+ إضافة مهمة</button>
+                <button type="button" class="btn btn-danger" onclick="clearAllTasks()">مسح الكل</button>
+              </div>
+              <ul id="taskList"></ul>
+            </div>
+          </div>
+
+          <!-- Self-Check Mini Quiz -->
+          <div class="quiz-card mini-quiz" style="padding:24px;" data-correct="1" data-explanation="لأن localStorage يقبل نصوصاً فقط، يجب تحويل المصفوفات والكائنات باستخدام JSON.stringify() قبل الحفظ و JSON.parse() عند القراءة.">
+            <h4 style="margin:0 0 12px;font-size:16.5px;">🎯 سؤال سريع للتحقق من الفهم:</h4>
+            <p style="margin:0 0 14px;font-weight:700;">كيف نخزّن مصفوفة JavaScript (مثل قائمة مهام) داخل <code>localStorage</code> بشكل صحيح؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt">نمررها مباشرة إلى setItem بدون أي تحويل</button>
+              <button type="button" class="quiz-opt">نحولها إلى نص باستخدام JSON.stringify() أولاً</button>
+              <button type="button" class="quiz-opt">نستخدم document.cookie بدلاً منه</button>
+              <button type="button" class="quiz-opt">نحولها باستخدام Number()</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <!-- Ordered Module Navigation -->
+          <div class="lab-nav-bar">
+            <a href="../2_Session_Storage/sessionstorage.html" class="btn btn-sm btn-secondary">← السابق: 01 · Session Storage</a>
+            <a href="../3_Cookies/cookies.html" class="btn btn-sm btn-primary">الوحدة التالية: 03 · HTTP Cookies →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap">
+          <img src="../White-01.png" alt="Logo" class="logo-dark" />
+          <img src="../Black-01.png" alt="Logo" class="logo-light" />
+        </div>
+        <div>
+          <strong style="display:block;">الوحدة 02 · Local Storage API</strong>
+          <span style="font-size:13px;color:var(--text-muted);">معمل تقنيات الويب 3 · 1_Local_Storage/localstorage.html</span>
+        </div>
+      </div>
+      <div class="footer-credit"><span>Redesigned by Abdullah Al-Hiami Design</span></div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

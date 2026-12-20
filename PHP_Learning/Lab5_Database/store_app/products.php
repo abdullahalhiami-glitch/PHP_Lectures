@@ -8,7 +8,7 @@ if (!isset($_SESSION["username"])) {
     exit;
 }
 
-if ($_SESSION["account_type"] != "admin") {
+if (!isset($_SESSION["account_type"]) || $_SESSION["account_type"] != "admin") {
     header("Location: store_products.php");
     exit;
 }
@@ -16,17 +16,18 @@ if ($_SESSION["account_type"] != "admin") {
 // حذف منتج
 if (isset($_GET["delete_id"])) {
     $del_id = intval($_GET["delete_id"]);
+    if ($del_id > 0) {
+        $imgStmt = $pdo->prepare("SELECT product_image FROM products WHERE product_id = ?");
+        $imgStmt->execute([$del_id]);
+        $rowImg = $imgStmt->fetch(PDO::FETCH_ASSOC);
 
-    $imgStmt = $pdo->prepare("SELECT product_image FROM products WHERE product_id = ?");
-    $imgStmt->execute([$del_id]);
-    $rowImg = $imgStmt->fetch(PDO::FETCH_ASSOC);
+        if ($rowImg && !empty($rowImg["product_image"]) && file_exists($rowImg["product_image"])) {
+            unlink($rowImg["product_image"]);
+        }
 
-    if ($rowImg && !empty($rowImg["product_image"]) && file_exists($rowImg["product_image"])) {
-        unlink($rowImg["product_image"]);
+        $delStmt = $pdo->prepare("DELETE FROM products WHERE product_id = ?");
+        $delStmt->execute([$del_id]);
     }
-
-    $delStmt = $pdo->prepare("DELETE FROM products WHERE product_id = ?");
-    $delStmt->execute([$del_id]);
 
     header("Location: products.php");
     exit;

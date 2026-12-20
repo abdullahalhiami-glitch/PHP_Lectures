@@ -5,7 +5,7 @@ $current_user = isset($_SESSION["username"]) ? $_SESSION["username"] : "";
 ?>
 <aside class="sidebar">
     <div class="sidebar-top">
-        <h2>لوحة التحكم</h2>
+        <h2><a href="dashboard.php" style="color: inherit; text-decoration: none;">لوحة التحكم</a></h2>
 
         <div class="admin-profile">
             <span>مرحباً بك (مدير النظام)</span>
@@ -13,6 +13,9 @@ $current_user = isset($_SESSION["username"]) ? $_SESSION["username"] : "";
         </div>
 
         <nav class="sidebar-nav">
+            <a href="dashboard.php" class="nav-btn <?php if ($current_page == 'dashboard.php') { echo 'active'; } ?>">
+                الرئيسية (لوحة التحكم)
+            </a>
             <a href="add_product.php" class="nav-btn <?php if ($current_page == 'add_product.php') { echo 'active'; } ?>">
                 انقر لإضافة منتج
             </a>

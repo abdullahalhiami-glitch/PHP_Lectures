@@ -8,7 +8,7 @@ if (!isset($_SESSION["username"])) {
     exit;
 }
 
-if ($_SESSION["account_type"] != "admin") {
+if (!isset($_SESSION["account_type"]) || $_SESSION["account_type"] != "admin") {
     header("Location: store_products.php");
     exit;
 }
@@ -45,59 +45,72 @@ $product_image = $rowEdit["product_image"];
 
 // تحديث البيانات عند إرسال النموذج
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $product_name = trim($_POST["product_name"]);
-    $product_price = $_POST["product_price"];
-    $discount_coupon = $_POST["discount_coupon"];
-    $remaining_amount = $_POST["remaining_amount"];
+    $product_name = isset($_POST["product_name"]) ? trim($_POST["product_name"]) : "";
+    $product_price = isset($_POST["product_price"]) ? trim($_POST["product_price"]) : "";
+    $discount_coupon = isset($_POST["discount_coupon"]) ? trim($_POST["discount_coupon"]) : "0";
+    $remaining_amount = isset($_POST["remaining_amount"]) ? trim($_POST["remaining_amount"]) : "";
 
-    if ($product_name != "" && $product_price !== "" && $discount_coupon !== "") {
-        if ($remaining_amount === "") {
-            $remaining_amount = max(0, floatval($product_price) - floatval($discount_coupon));
-        }
+    if ($product_name != "" && is_numeric($product_price) && is_numeric($discount_coupon)) {
+        $price_val = floatval($product_price);
+        $discount_val = floatval($discount_coupon);
 
-        $new_image_path = $product_image;
+        if ($price_val < 0 || $discount_val < 0) {
+            $msg = "يجب أن يكون السعر وكوبون الخصم قيماً موجبة";
+        } else {
+            $remaining_val = ($remaining_amount !== "" && is_numeric($remaining_amount))
+                ? max(0, floatval($remaining_amount))
+                : max(0, $price_val - $discount_val);
 
-        // إذا تم رفع صورة جديدة
-        if (isset($_FILES["product_image"]) && $_FILES["product_image"]["error"] == 0) {
-            if (!is_dir("uploads")) {
-                mkdir("uploads", 0777, true);
-            }
+            $new_image_path = $product_image;
 
-            $original_name = basename($_FILES["product_image"]["name"]);
-            $ext = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
-            $allowed = ["jpg", "jpeg", "png", "gif", "webp"];
-
-            if (in_array($ext, $allowed)) {
-                $new_name = "product_" . time() . "_" . rand(100, 999) . "." . $ext;
-                $target_path = "uploads/" . $new_name;
-                if (move_uploaded_file($_FILES["product_image"]["tmp_name"], $target_path)) {
-                    if (!empty($product_image) && file_exists($product_image)) {
-                        unlink($product_image);
+            // إذا تم رفع صورة جديدة
+            if (isset($_FILES["product_image"]) && $_FILES["product_image"]["error"] != UPLOAD_ERR_NO_FILE) {
+                if ($_FILES["product_image"]["error"] === UPLOAD_ERR_OK) {
+                    if (!is_dir("uploads")) {
+                        mkdir("uploads", 0777, true);
                     }
-                    $new_image_path = $target_path;
+
+                    $original_name = basename($_FILES["product_image"]["name"]);
+                    $ext = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
+                    $allowed = ["jpg", "jpeg", "png", "gif", "webp"];
+
+                    if (in_array($ext, $allowed)) {
+                        $new_name = "product_" . time() . "_" . rand(100, 999) . "." . $ext;
+                        $target_path = "uploads/" . $new_name;
+                        if (move_uploaded_file($_FILES["product_image"]["tmp_name"], $target_path)) {
+                            if (!empty($product_image) && file_exists($product_image)) {
+                                unlink($product_image);
+                            }
+                            $new_image_path = $target_path;
+                        } else {
+                            $msg = "تعذر حفظ الصورة المرفوعة";
+                        }
+                    } else {
+                        $msg = "صيغة الصورة غير مدعومة (المسموح: jpg, jpeg, png, gif, webp)";
+                    }
+                } else {
+                    $msg = "حدث خطأ أثناء رفع الصورة، يرجى المحاولة بصورة أصغر";
                 }
-            } else {
-                $msg = "صيغة الصورة غير مدعومة (المسموح: jpg, jpeg, png, gif, webp)";
             }
-        }
 
-        if ($msg == "") {
-            $updateSql = "UPDATE products
-                          SET product_name = ?,
-                              product_price = ?,
-                              discount_coupon = ?,
-                              remaining_amount = ?,
-                              product_image = ?
-                          WHERE product_id = ?";
-            $stmtUpdate = $pdo->prepare($updateSql);
-            $stmtUpdate->execute([$product_name, $product_price, $discount_coupon, $remaining_amount, $new_image_path, $edit_id]);
+            if ($msg == "") {
+                $updateSql = "UPDATE products
+                              SET product_name = ?,
+                                  product_price = ?,
+                                  discount_coupon = ?,
+                                  remaining_amount = ?,
+                                  product_image = ?
+                              WHERE product_id = ?";
+                $stmtUpdate = $pdo->prepare($updateSql);
+                $stmtUpdate->execute([$product_name, $price_val, $discount_val, $remaining_val, $new_image_path, $edit_id]);
 
-            // عند النقر على تحديث يتم تحديث البيانات في واجهة المنتجات
-            header("Location: products.php");
-            exit;
+                // عند النقر على تحديث يتم تحديث البيانات في واجهة المنتجات
+                header("Location: products.php");
+                exit;
+            }
         }
     } else {
-        $msg = "يرجى تعبئة الحقول المطلوبة";
+        $msg = "يرجى تعبئة الحقول المطلوبة بقيم صحيحة";
     }
 }
 ?>

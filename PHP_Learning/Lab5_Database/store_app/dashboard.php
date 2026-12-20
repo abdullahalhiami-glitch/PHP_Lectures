@@ -8,7 +8,7 @@ if (!isset($_SESSION["username"])) {
     exit;
 }
 
-if ($_SESSION["account_type"] != "admin") {
+if (!isset($_SESSION["account_type"]) || $_SESSION["account_type"] != "admin") {
     header("Location: store_products.php");
     exit;
 }

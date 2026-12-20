@@ -8,13 +8,20 @@ if (!isset($_SESSION["username"])) {
     exit;
 }
 
-if ($_SESSION["account_type"] != "admin") {
+if (!isset($_SESSION["account_type"]) || $_SESSION["account_type"] != "admin") {
     header("Location: store_products.php");
     exit;
 }
 
 $msg = "";
 $msg_type = "";
+$new_username = "";
+$account_type = "admin";
+
+if (isset($_GET["deleted"])) {
+    $msg = "تم حذف المستخدم بنجاح";
+    $msg_type = "success";
+}
 
 // حذف مستخدم (باستثناء المدير الافتراضي Abdullah والمستخدم الحالي)
 if (isset($_GET["delete_id"])) {
@@ -26,6 +33,8 @@ if (isset($_GET["delete_id"])) {
     if ($targetUser && $targetUser["username"] != "Abdullah" && $targetUser["username"] != $_SESSION["username"]) {
         $delStmt = $pdo->prepare("DELETE FROM users WHERE user_id = ?");
         $delStmt->execute([$del_id]);
+        header("Location: manage_users.php?deleted=1");
+        exit;
     }
     header("Location: manage_users.php");
     exit;
@@ -33,9 +42,9 @@ if (isset($_GET["delete_id"])) {
 
 // إضافة مستخدم جديد
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $new_username = trim($_POST["username"]);
-    $new_password = trim($_POST["password"]);
-    $account_type = $_POST["account_type"];
+    $new_username = isset($_POST["username"]) ? trim($_POST["username"]) : "";
+    $new_password = isset($_POST["password"]) ? trim($_POST["password"]) : "";
+    $account_type = isset($_POST["account_type"]) ? $_POST["account_type"] : "";
 
     if ($new_username != "" && $new_password != "" && ($account_type == "admin" || $account_type == "enduser")) {
         $checkStmt = $pdo->prepare("SELECT user_id FROM users WHERE username = ?");
@@ -50,6 +59,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $insertUser->execute([$new_username, $new_password, $account_type]);
             $msg = "تم إنشاء الحساب بنجاح";
             $msg_type = "success";
+            $new_username = "";
+            $account_type = "admin";
         }
     } else {
         $msg = "يرجى تعبئة جميع الحقول بشكل صحيح";
@@ -95,7 +106,7 @@ $count = count($users);
             <form method="POST" action="manage_users.php">
                 <div class="form-group">
                     <label for="username">اسم المستخدم</label>
-                    <input type="text" id="username" name="username" class="form-control" placeholder="أدخل اسم المستخدم" required>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="أدخل اسم المستخدم" value="<?php echo htmlspecialchars($new_username); ?>" required>
                 </div>
 
                 <div class="form-group">
@@ -106,8 +117,8 @@ $count = count($users);
                 <div class="form-group">
                     <label for="account_type">نوع الحساب</label>
                     <select id="account_type" name="account_type" class="form-control" required>
-                        <option value="admin">admin (مدير - يتوجه إلى لوحة التحكم)</option>
-                        <option value="enduser">enduser (مستخدم - يتوجه إلى واجهة عرض منتجات المحل فقط)</option>
+                        <option value="admin" <?php echo ($account_type == "admin") ? "selected" : ""; ?>>admin (مدير - يتوجه إلى لوحة التحكم)</option>
+                        <option value="enduser" <?php echo ($account_type == "enduser") ? "selected" : ""; ?>>enduser (مستخدم - يتوجه إلى واجهة عرض منتجات المحل فقط)</option>
                     </select>
                 </div>
 
